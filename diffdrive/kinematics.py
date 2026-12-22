@@ -18,6 +18,18 @@ def integrate_pose(x: float, y: float, theta: float, v: float, w: float, dt: flo
     return x, y, theta
 
 
+def saturate(v_left: float, v_right: float, max_speed: float) -> tuple[float, float]:
+    """Batasi kecepatan roda kiri dan kanan agar tidak melebihi max_speed."""
+    max_wheel_speed = max(abs(v_left), abs(v_right))
+
+    if max_wheel_speed > max_speed:
+        scale = max_speed / max_wheel_speed
+        v_left *= scale
+        v_right *= scale
+
+    return v_left, v_right
+
+
 def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
     """Kecepatan v (m/s) dan w (rad/s) -> kecepatan roda kiri dan kanan (m/s)."""
     v_left = v - w * wheel_base / 2.0
