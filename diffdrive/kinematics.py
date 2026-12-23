@@ -10,7 +10,6 @@ def forward(v_left: float, v_right: float, wheel_base: float) -> tuple[float, fl
     return v, w
 
 
-
 def integrate_pose(x: float, y: float, theta: float, v: float, w: float, dt: float):
     """Perbarui pose (x, y, theta) dengan integrasi Euler selama dt detik."""
     x += v * math.cos(theta) * dt
@@ -28,4 +27,11 @@ def saturate(v_left: float, v_right: float, max_speed: float) -> tuple[float, fl
         v_left *= scale
         v_right *= scale
 
+    return v_left, v_right
+
+
+def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
+    """Kecepatan v (m/s) dan w (rad/s) -> kecepatan roda kiri dan kanan (m/s)."""
+    v_left = v - w * wheel_base / 2.0
+    v_right = v + w * wheel_base / 2.0
     return v_left, v_right
